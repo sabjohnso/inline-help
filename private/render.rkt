@@ -45,6 +45,15 @@
       s))
 
 ;; -------------------------------------------------------------------
+;; Whitespace normalization
+;; -------------------------------------------------------------------
+
+;; Blueboxes strings use U+00A0 (non-breaking space) which many
+;; terminals render with a visible background color.
+(define (normalize-whitespace s)
+  (string-replace s "\u00a0" " "))
+
+;; -------------------------------------------------------------------
 ;; Word-wrapping
 ;; -------------------------------------------------------------------
 
@@ -93,9 +102,9 @@
   ;; Blank separator
   (fprintf port "\n")
 
-  ;; Signature lines
+  ;; Signature lines (normalize U+00A0 non-breaking spaces from blueboxes)
   (for ([line (in-list (doc-entry-signature entry))])
-    (fprintf port "  ~a\n" line))
+    (fprintf port "  ~a\n" (normalize-whitespace line)))
 
   ;; Prose
   (when (doc-entry-prose entry)

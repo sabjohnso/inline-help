@@ -72,3 +72,20 @@
 (test-case "output contains kind label"
   (define out (render-to-string sample-entry))
   (check-true (string-contains? out "procedure")))
+
+;; Non-breaking spaces (U+00A0) from blueboxes should be normalized
+(define nbsp-entry
+  (doc-entry 'map
+             "procedure"
+             (list "(map\u00a0proc\u00a0lst\u00a0...+)\u00a0->\u00a0list?"
+                   "\u00a0\u00a0proc\u00a0:\u00a0procedure?")
+             'racket/base
+             #f
+             #f
+             #f))
+
+(test-case "non-breaking spaces in signatures are replaced with regular spaces"
+  (define out (render-to-string nbsp-entry))
+  (check-false (string-contains? out "\u00a0"))
+  (check-true (string-contains? out "(map proc lst ...+) -> list?"))
+  (check-true (string-contains? out "proc : procedure?")))
