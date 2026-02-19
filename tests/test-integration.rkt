@@ -36,3 +36,28 @@
   ;; The prose should mention "proc" or "elements"
   (check-true (or (string-contains? out "proc")
                   (string-contains? out "elements"))))
+
+;; -------------------------------------------------------------------
+;; do-doc without explicit module — should search beyond racket/base
+;; -------------------------------------------------------------------
+
+(test-case "do-doc finds second without explicit module"
+  (define out
+    (with-output-to-string
+      (λ () (do-doc 'second #f))))
+  (check-true (string-contains? out "second"))
+  (check-false (string-contains? out "not found")))
+
+(test-case "do-doc finds match without explicit module"
+  (define out
+    (with-output-to-string
+      (λ () (do-doc 'match #f))))
+  (check-true (string-contains? out "match"))
+  (check-false (string-contains? out "not found")))
+
+(test-case "do-doc finds string-join without explicit module"
+  (define out
+    (with-output-to-string
+      (λ () (do-doc 'string-join #f))))
+  (check-true (string-contains? out "string-join"))
+  (check-false (string-contains? out "not found")))

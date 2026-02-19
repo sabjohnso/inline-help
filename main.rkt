@@ -13,7 +13,7 @@
 ;; -------------------------------------------------------------------
 ;; doc macro — captures binding context via quote-syntax
 ;;
-;; (doc map)                    — look up using racket/base default
+;; (doc map)                    — look up in racket (full REPL scope)
 ;; (doc map #:from racket/base) — look up from specific library
 ;; (doc "map")                  — string search across the doc index
 ;; -------------------------------------------------------------------
@@ -35,7 +35,7 @@
 ;; -------------------------------------------------------------------
 
 (define (do-doc sym mod)
-  (define effective-mod (or mod 'racket/base))
+  (define effective-mod (or mod 'racket))
   (define entry (lookup-doc-entry sym effective-mod))
   (cond
     [(not entry)
