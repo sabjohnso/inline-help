@@ -49,4 +49,4 @@ a list containing each result of proc in order.
 
 ## License
 
-Apache-2.0 OR MIT
+MIT
